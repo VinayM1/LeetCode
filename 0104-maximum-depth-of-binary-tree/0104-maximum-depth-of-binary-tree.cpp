@@ -13,27 +13,28 @@ class Solution {
 public:
     int maxDepth(TreeNode* root) {
         int depth = 0;
-        if(root==NULL){
-            return depth;
+        if(root == NULL){
+            return 0;
         }
         queue<TreeNode*> q;
         q.push(root);
         while(!q.empty()){
             int n = q.size();
-            depth++;
-            for(int i =0;i<n;i++){
+            for(int i = 0;i<n;i++){
                 TreeNode*node = q.front();
                 q.pop();
-                
-                if(node->left!=NULL){
+                if(node->left != NULL){
                     q.push(node->left);
                 }
-                if(node->right!=NULL){
+                if(node->right != NULL){
                     q.push(node->right);
                 }
             }
-            
+            depth++;    
+
         }
+        
         return depth;
+
     }
 };
