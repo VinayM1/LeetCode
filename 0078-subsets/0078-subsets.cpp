@@ -1,20 +1,22 @@
 class Solution {
 public:
-    vector<int>path;
-    vector<vector<int>>ans;
-    void solve(vector<int>& nums , int index){
-        int n = nums.size();
-    
-            ans.push_back(path);
-        
-        for(int i = index ; i<n ; i++){
-            path.push_back(nums[i]);
-            solve(nums,i+1);
-            path.pop_back();
+    void Solve(int index,int N, vector<int>&temp,  vector<int>&nums,vector<vector<int>>& ans ){
+        if(index == N){
+            ans.push_back(temp);
+            return;
         }
+        temp.push_back(nums[index]);
+        Solve(index+1,N,temp,nums,ans);
+        temp.pop_back();
+        Solve(index+1,N,temp,nums,ans);
     }
     vector<vector<int>> subsets(vector<int>& nums) {
-        solve(nums,0);
+        int N = nums.size();
+        vector<vector<int>>ans;
+        vector<int>temp;
+        Solve(0,N,temp,nums,ans);
+        sort(ans.begin(),ans.end());
         return ans;
+        
     }
 };
