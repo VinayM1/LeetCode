@@ -1,22 +1,25 @@
 class Solution {
 public:
-    vector<vector<int>>ans;
-    void solve (int index , vector<int>& nums , vector<int>& subset){
-            ans.push_back(subset);
-        for(int i = index;i<nums.size();i++){
+    void Solve(int index , int N,  vector<int>&temp , vector<int>& nums , vector<vector<int>>& ans){
+        ans.push_back(temp);
+        for(int i = index ; i<N ; i++){
             if(i>index && nums[i] == nums[i-1]){
                 continue;
             }
-            subset.push_back(nums[i]);
-            solve(i+1,nums,subset);
-            subset.pop_back();
-            
+            temp.push_back(nums[i]);
+            Solve(i+1,N,temp,nums,ans);
+            temp.pop_back();
         }
+        
     }
-    vector<vector<int>> subsetsWithDup( vector<int>& nums) {
-        sort(nums.begin(), nums.end());
-        vector<int> subset;
-        solve(0,nums,subset);
+    vector<vector<int>> subsetsWithDup(vector<int>& nums) {
+        int N = nums.size();
+        sort(nums.begin(),nums.end());
+        vector<vector<int>>ans;
+        vector<int> temp;
+        Solve(0,N,temp,nums,ans);
+        
         return ans;
+        
     }
 };
